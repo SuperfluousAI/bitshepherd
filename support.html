@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Bit Shepherd</title>
+  <meta name="description" content="Get help with Bit Shepherd: contact support, common questions, and how to report a problem.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc { padding: 3rem 0 4rem; }
+    .doc h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+    .doc h2 { font-size: 1.3rem; margin-top: 2.2rem; }
+    .doc ol, .doc ul { color: var(--ink-2); padding-left: 1.2rem; }
+    .doc li { margin: .4rem 0; }
+    .back { display: inline-block; margin-bottom: 1.5rem; }
+    .contact { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; }
+    .contact p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <div class="wrap narrow">
+      <a class="back" href="index.html">← Bit Shepherd</a>
+      <h1>Support</h1>
+
+      <div class="contact">
+        <p><strong>Email:</strong> <a href="mailto:superfluous.support@gmail.com?subject=Bit%20Shepherd%20support">superfluous.support@gmail.com</a></p>
+        <p>We read every message and usually answer within a few days.</p>
+      </div>
+
+      <h2>How to report a problem</h2>
+      <ol>
+        <li>Email <a href="mailto:superfluous.support@gmail.com?subject=Bit%20Shepherd%20problem">superfluous.support@gmail.com</a>.
+          In the app you can also go to <strong>Settings › About › Contact support</strong>.</li>
+        <li>Say what you were doing and what happened. A screenshot helps.</li>
+        <li>Tell us your iPhone model, the iOS version (Settings › General › About) and the Bit Shepherd version
+          (Settings › About in the app).</li>
+        <li>If a backup failed, say what kind of storage it was (for example SMB on a Synology NAS, S3, WebDAV or
+          Nextcloud). Open the backup run in the app: each failed file shows a reason in plain words; copy that reason
+          into your email.</li>
+      </ol>
+      <p><strong>Never send us your passwords or keys.</strong> We will never ask for them.</p>
+
+      <h2>Common questions</h2>
+      <details><summary>Bit Shepherd can't find or connect to my NAS.</summary><p>Your iPhone and the NAS must be on the
+        same network. Check that Bit Shepherd has Local Network access: Settings › Privacy &amp; Security › Local Network.
+        Check the share name, user name and password in the NAS's own settings, and that SMB is turned on there.</p></details>
+      <details><summary>What does "verified" mean?</summary><p>After each file is uploaded, Bit Shepherd reads the copy back
+        from your storage and checks its SHA-256 fingerprint against the original. Only an exact match counts as backed
+        up. For S3-compatible storage you can choose the provider's own checksum instead, where the provider offers one.</p></details>
+      <details><summary>A backup stopped part way. Do I have to start again?</summary><p>No. Open the run and tap
+        <em>Resume</em>. Files already verified are not sent again, and large files continue from their last checkpoint
+        where the storage supports it.</p></details>
+      <details><summary>Does the backup keep going if I leave the app?</summary><p>On iOS 26 and later, a backup you start
+        keeps going in the background and iOS shows its progress. On iOS 18 to 25, keep Bit Shepherd open while it runs.</p></details>
+      <details><summary>Will Bit Shepherd delete my photos?</summary><p>Only the ones you choose, when you ask it to. It
+        never edits your photos. Before deleting, it reads the backed-up copies again to check they are still there and
+        exact, and iOS asks you to confirm each deletion. Deleted items go to Recently Deleted in Photos.</p></details>
+      <details><summary>Does Bit Shepherd see my photos or passwords?</summary><p>No. Files go straight from your iPhone
+        to your storage, and passwords stay in the iOS Keychain on your iPhone. See the
+        <a href="privacy.html">Privacy Policy</a>.</p></details>
+      <details><summary>Why are my photos bigger than my iPhone?</summary><p>With iCloud Photos and "Optimize iPhone
+        Storage", most originals live in iCloud. Bit Shepherd counts the size of the originals, and iOS downloads each one
+        from iCloud when it is backed up.</p></details>
+
+      <p class="fine" style="margin-top:2rem"><a href="privacy.html">Privacy Policy</a></p>
+    </div>
+  </main>
+</body>
+</html>
