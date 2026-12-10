@@ -21,7 +21,7 @@
     <div class="wrap narrow">
       <a class="back" href="index.html">← Bit Shepherd</a>
       <h1>Privacy Policy</h1>
-      <p class="updated">Bit Shepherd for iPhone · Last updated 9 December 2026</p>
+      <p class="updated">Bit Shepherd for iPhone · Last updated 10 December 2026</p>
 
       <p><strong>The short version:</strong> Bit Shepherd copies your photos and videos to storage that you choose and
         that you control. Nothing is sent to us. There is no account, no analytics, no advertising and no tracking.</p>
@@ -42,6 +42,9 @@
           app's catalog and are not sent anywhere.</li>
         <li><strong>The storage on your iPhone</strong>: how much space is free, so it can warn you before space runs out
           and show you how full the phone is. This number stays on the phone.</li>
+        <li><strong>The copies on your own storage</strong>: to check them, to show them to you and to restore them. After
+          each backup it reads the copy back; a spot check reads a few again from time to time; a deep check, only when
+          you start one, reads every copy back.</li>
       </ul>
 
       <h2>What stays on your iPhone</h2>
@@ -49,8 +52,11 @@
         <li>The app's catalog: the list of your items, what has been backed up where, and the history of backups. It is
           kept inside the app on your iPhone.</li>
         <li>The passwords, keys and addresses of the storage you add. Passwords and keys are kept in the iOS Keychain on
-          your iPhone and are only ever sent to the storage they belong to.</li>
-        <li>Your tags and settings.</li>
+          your iPhone and are only ever sent to the storage they belong to. (Keys for encrypted backups are never sent to
+          your storage; see Encrypted backups below.)</li>
+        <li>The web address for alerts, if you type one. It is kept in the iOS Keychain and used only to send alerts
+          there.</li>
+        <li>Your tags, ratings, captions and settings, and the notes you write for the recovery sheet.</li>
         <li>Search in plain words and run summaries use Apple Intelligence on the device, where available. Nothing is
           sent to us or to anyone else for them.</li>
       </ul>
@@ -60,8 +66,28 @@
         your Nextcloud. Bit Shepherd sends each file straight from your iPhone to that storage, then reads it back to check
         the copy is exact. There is no Bit Shepherd server in between, and we cannot see your photos, your files or your
         passwords. What that storage provider does with your files is covered by its own terms.</p>
+      <p>Next to your files, where the storage allows it, Bit Shepherd also writes a record of the backup, so the copies
+        can be checked without the app: a list of the files with their sizes, checksums, the dates they were taken, their
+        original names and when they were checked, and a short read-me. You can turn the record off in Settings. If you
+        turn on <em>Save stars, captions and tags as XMP sidecars</em> (it is off unless you do), your ratings, captions
+        and tags are written there too, as small files next to each photo or video. When a storage is encrypted, all of
+        these are encrypted as well.</p>
       <p>If you turn on <em>Show in Files</em> for a storage, the Files app can list and open what is on it. That too goes
         straight between your iPhone and your storage.</p>
+
+      <h2>Encrypted backups</h2>
+      <p>Encryption is off unless you turn it on for a storage. When it is on, each file is encrypted on your iPhone before
+        it is sent, and file and folder names are hidden too. The storage then holds only encrypted data, plus a small file
+        that lets the right key be recognised; that file holds no key.</p>
+      <ul>
+        <li>With the recommended choice, the key is kept in the iOS Keychain and synced with your iCloud Keychain if you use
+          it (so it shows in Passwords and reaches a new iPhone).</li>
+        <li>With your own passphrase, the passphrase is never stored or sent anywhere. The key made from it is kept in the
+          Keychain only if you choose <em>Save in Passwords</em>.</li>
+        <li>The recovery kit shows the key as words and a QR code. It is offered when you turn encryption on; later it
+          opens only after Face ID or your passcode. It goes only where you print, save or send it. Anyone who has it and the
+          backups can open them; without the key, nobody can, including us.</li>
+      </ul>
 
       <h2>What is sent to us</h2>
       <p>Nothing, unless you write to us. If you email support, we receive your email address and whatever you choose to
@@ -69,12 +95,45 @@
       <p><em>Report a problem</em> in the app writes a report you can read in full first, with names, addresses and file
         names replaced. It is sent only if you send it, from your own Mail app (or the share sheet).</p>
 
+      <h2>Alerts</h2>
+      <p>Bit Shepherd works out the health of your backups on your iPhone. Alerts are notifications made on the iPhone
+        itself; iOS asks you once whether to allow them. To notice storage it has not reached in a while, it may try to
+        connect to your own storage, at most twice a day.</p>
+      <p>If you type a web address for alerts (for example your own ntfy topic or webhook), Bit Shepherd posts each alert
+        there: what is wrong, the storage's name and the time. Only addresses starting with https:// are used. Nothing is
+        posted anywhere unless you type an address, and no address is built in.</p>
+
+      <h2>Sharing</h2>
+      <ul>
+        <li><strong>Share without location</strong> makes a temporary copy of each photo or video with its location, the
+          camera's and lens's serial numbers and the owner's name removed. It reads the copy back and does not share one
+          that still carries any of them. The copy goes to the iOS share sheet, so you choose where it goes, and it is
+          deleted when the sheet closes. Your original is not changed.</li>
+        <li><strong>Share links</strong> are made only when you ask for one, for a copy already checked on your storage.
+          For S3-compatible storage the link is signed on your iPhone with that storage's key and works for the time you
+          choose, at most 7 days; nothing is sent to make it. For Nextcloud, your Nextcloud server creates a read-only
+          public link that stops working on the day you choose. Bit Shepherd does not remove that share from your
+          Nextcloud afterwards; you can remove it there. Anyone who has a link can open that copy until it stops working.
+          We never see the link.</li>
+        <li>The <strong>recovery sheet</strong> is a page for someone you trust: where each backup is and how to open it
+          without the app. It never holds a password, only your own note of where each one is kept, if you write one. It is
+          made on your iPhone as a PDF and goes only where you print, save or send it.</li>
+      </ul>
+
+      <h2>The map</h2>
+      <p>The map places your photos using the locations in your library and in the files themselves. They are read on
+        your iPhone, and Bit Shepherd does not send them anywhere. The map itself is drawn by Apple Maps, which loads the
+        map of the area on screen from Apple, as in any app with a map.</p>
+
       <h2>Deleting and restoring photos</h2>
       <p>Bit Shepherd never edits your photos. It adds to your library only what you choose to restore from a backup. It can delete photos from your iPhone only
         when you choose them and ask it to. Before that it reads the backed-up copies again to check they are still there
         and exact. (You can also choose to delete an item that has no backup; the app asks you to say so first.) iOS asks
         you to confirm every deletion. Deleted items go to
         Recently Deleted in Photos, as with any deletion on iPhone.</p>
+      <p>A restore adds photos and videos to your library and files to Bit Shepherd's folder in Files, and changes nothing
+        on your storage. If your S3-compatible storage keeps earlier versions, you can also restore your files as they were
+        on an earlier date; those versions are read from your storage too.</p>
 
       <h2>Purchases</h2>
       <p>If you buy something in the app, Apple handles the payment. We never receive your payment details.</p>
